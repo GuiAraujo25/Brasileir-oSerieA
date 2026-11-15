@@ -1,0 +1,93 @@
+/* Página de detalhes do atleta. As cores e fontes vêm de base.css. */
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 56px) clamp(16px, 4vw, 40px) 64px;
+}
+
+#card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background-color: var(--grena-900);
+}
+
+#card .foto {
+  aspect-ratio: auto;
+  min-height: 460px;
+}
+
+#card .foto-numero {
+  font-size: clamp(6rem, 14vw, 10rem);
+}
+
+#card .foto.sem-foto .foto-numero {
+  font-size: clamp(8rem, 18vw, 13rem);
+}
+
+.card_texto {
+  padding: clamp(24px, 4vw, 44px);
+  border-left: 4px solid var(--verde-600);
+}
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--verde-400);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+h1 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.resumo {
+  margin-top: 10px;
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+}
+
+.ficha {
+  margin-top: 28px;
+  border-top: 1px solid var(--linha);
+}
+
+.ficha dt {
+  padding-top: 14px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.ficha dd {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--linha);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 760px) {
+  #card {
+    grid-template-columns: 1fr;
+  }
+
+  #card .foto {
+    min-height: 0;
+    aspect-ratio: 4 / 4;
+  }
+
+  .card_texto {
+    border-left: none;
+    border-top: 4px solid var(--verde-600);
+  }
+
+  .voltar {
+    margin-bottom: 20px;
+  }
+}

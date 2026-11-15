@@ -1,0 +1,193 @@
+/* Lista de atletas. As cores e fontes vêm de base.css. */
+
+main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px clamp(16px, 4vw, 40px) 64px;
+}
+
+/* ---------- Filtros ---------- */
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.grupo-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: 2px solid var(--linha);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--texto);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--branco);
+}
+
+.btn[aria-pressed="true"] {
+  background-color: var(--branco);
+  border-color: var(--branco);
+  color: var(--grena-700);
+  font-weight: 600;
+}
+
+/* Os botões de elenco são a escolha principal; os de posição, o refinamento. */
+#elencos .btn {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  padding: 8px 22px;
+}
+
+#posicoes .btn {
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-width: 1px;
+}
+
+#posicoes .btn[aria-pressed="true"] {
+  background-color: var(--verde-600);
+  border-color: var(--verde-600);
+  color: var(--branco);
+}
+
+#pesquisa {
+  flex: 1 1 240px;
+  max-width: 340px;
+  padding: 10px 14px;
+  border: 2px solid var(--linha);
+  border-radius: 4px;
+  background-color: var(--grena-900);
+  color: var(--texto);
+}
+
+#pesquisa::placeholder {
+  color: var(--texto-suave);
+}
+
+#pesquisa:focus-visible {
+  outline-offset: 0;
+  border-color: var(--verde-400);
+}
+
+#contagem {
+  min-height: 1.5rem;
+  margin: 20px 0 12px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Cards ---------- */
+
+#atletas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card_atleta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  background-color: var(--grena-900);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card_atleta:hover {
+  border-color: var(--verde-400);
+  transform: translateY(-3px);
+}
+
+.card_info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 16px 16px;
+  border-top: 3px solid var(--verde-600);
+}
+
+.nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.1;
+}
+
+.posicao {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.saibaMais {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--verde-400);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.card_atleta:hover .saibaMais {
+  text-decoration: underline;
+}
+
+.vazio {
+  grid-column: 1 / -1;
+  padding: 48px 0;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .marca {
+    font-size: 1.3rem;
+  }
+
+  .marca img {
+    width: 36px;
+    height: 36px;
+  }
+
+  #elencos {
+    width: 100%;
+  }
+
+  #elencos .btn {
+    flex: 1;
+    padding: 8px 10px;
+  }
+
+  #pesquisa {
+    max-width: none;
+  }
+
+  #atletas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .nome {
+    font-size: 1.3rem;
+  }
+
+  .foto-numero {
+    font-size: 3.2rem;
+  }
+}

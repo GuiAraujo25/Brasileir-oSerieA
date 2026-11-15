@@ -1,0 +1,227 @@
+/* Base compartilhada pelas três páginas: cores do Fluminense, tipografia e
+   os componentes que se repetem (cabeçalho, faixa tricolor, foto do atleta). */
+
+:root {
+  --grena-950: #1c050b;
+  --grena-900: #2b0913;
+  --grena-800: #47101f;
+  --grena-700: #6e182c;
+  --grena-500: #a12a47;
+  --verde-700: #0b5a3e;
+  --verde-600: #0f7550;
+  --verde-400: #46bd8c;
+  --branco: #f8f4ee;
+  --texto: #f8f4ee;
+  --texto-suave: #d8bfc5;
+  --linha: rgba(248, 244, 238, 0.14);
+
+  --fonte-texto: "Saira", "Segoe UI", Arial, sans-serif;
+  --fonte-titulo: "Saira Condensed", "Arial Narrow", "Segoe UI", Arial, sans-serif;
+
+  /* Listras da camisa: grená e verde separados por um filete branco. */
+  --listras: repeating-linear-gradient(
+    90deg,
+    var(--grena-700) 0 38px,
+    rgba(248, 244, 238, 0.85) 38px 41px,
+    var(--verde-700) 41px 79px,
+    rgba(248, 244, 238, 0.85) 79px 82px
+  );
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--grena-950);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--grena-950);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--verde-400);
+  outline-offset: 3px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px clamp(16px, 4vw, 40px);
+  background-color: var(--grena-700);
+}
+
+.faixa-tricolor {
+  height: 9px;
+  background: linear-gradient(
+    180deg,
+    var(--verde-600) 0 3px,
+    var(--branco) 3px 6px,
+    var(--grena-500) 6px 9px
+  );
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.marca img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.botao-sair {
+  padding: 8px 18px;
+  border: 2px solid var(--branco);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--branco);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-sair:hover {
+  background-color: var(--branco);
+  color: var(--grena-700);
+}
+
+/* ---------- Foto do atleta ----------
+   A foto fica sobre as listras da camisa, com o número atrás.
+   Se a foto não carregar, entra o escudo; se o escudo também falhar,
+   sobram as listras com o número, que continuam legíveis. */
+
+.foto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: var(--grena-800);
+}
+
+.foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--listras);
+  opacity: 0.42;
+}
+
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 5, 11, 0) 45%, rgba(28, 5, 11, 0.85) 100%);
+}
+
+.foto-numero {
+  position: absolute;
+  top: 2%;
+  right: 6%;
+  z-index: 1;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--branco);
+  opacity: 0.3;
+}
+
+.foto img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.foto img.foto-escudo {
+  object-fit: contain;
+  padding: 24%;
+}
+
+.foto.sem-foto::before {
+  opacity: 0.8;
+}
+
+.foto.sem-foto .foto-numero {
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  font-size: 6.5rem;
+  opacity: 1;
+  text-shadow: 0 2px 0 var(--grena-950);
+}
+
+/* ---------- Aviso (sem login, atleta não encontrado) ---------- */
+
+.aviso {
+  max-width: 34rem;
+  margin: 18vh auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.aviso h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.aviso p {
+  color: var(--texto-suave);
+  margin-bottom: 24px;
+}
+
+.botao-principal {
+  display: inline-block;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--verde-600);
+  color: var(--branco);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao-principal:hover {
+  background-color: var(--verde-700);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

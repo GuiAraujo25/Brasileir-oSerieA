@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6e182c">
+  <link rel="icon" type="image/svg+xml" href="https://assets-fluminense.s3.amazonaws.com/assets/fluminense-d99518426e66fb3576697742f31b8b1d2b8b53d34f409072c52711764f1bdf32.svg">
+  <title>Elenco Tricolor - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="sha256.js" defer></script>
+  <script src="codigo.js" defer></script>
+</head>
+
+<body>
+  <div class="listras" aria-hidden="true"></div>
+
+  <main id="login">
+    <img id="escudo" src="https://assets-fluminense.s3.amazonaws.com/assets/fluminense-d99518426e66fb3576697742f31b8b1d2b8b53d34f409072c52711764f1bdf32.svg" alt="Escudo do Fluminense" onerror="this.remove()">
+    <h1>Elenco Tricolor</h1>
+    <p class="chamada">Os atletas do Fluminense, do masculino e do feminino.</p>
+
+    <form id="form">
+      <label for="input_login">Senha</label>
+      <input id="input_login" type="password" autocomplete="current-password" aria-describedby="erro_login dica_login" required>
+      <p id="erro_login" role="alert" hidden>Senha incorreta. Confira e tente de novo.</p>
+      <button id="button_login" type="submit">Entrar</button>
+    </form>
+
+    <p id="dica_login">A senha é tricolor</p>
+  </main>
+</body>
+
+</html>
