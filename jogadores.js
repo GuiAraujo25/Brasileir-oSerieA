@@ -4,7 +4,7 @@
 const ELENCOS = [
     { id: 'masculino', rotulo: 'Masculino' },
     { id: 'feminino', rotulo: 'Feminino' },
-    { id: 'all', rotulo: 'Todes' },
+    { id: 'all', rotulo: 'Todos' },
 ];
 
 const POSICOES = [
