@@ -1,4 +1,4 @@
-/* Lista de atletas. As cores e fontes vêm de base.css. */
+/* Lista de atletas. Cores em temas.css, base em base.css. */
 
 main {
   max-width: 1320px;
@@ -6,7 +6,20 @@ main {
   padding: 28px clamp(16px, 4vw, 40px) 64px;
 }
 
-/* ---------- Filtros ---------- */
+/* ---------- Filtros ----------
+   Clube é a escolha principal, elenco a segunda, posição o refinamento. */
+
+.grupo-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#clubes {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--linha);
+}
 
 .controles {
   display: flex;
@@ -17,13 +30,10 @@ main {
   margin-bottom: 16px;
 }
 
-.grupo-botoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 16px;
   border: 2px solid var(--linha);
   border-radius: 4px;
@@ -35,23 +45,41 @@ main {
 }
 
 .btn:hover {
-  border-color: var(--branco);
+  border-color: var(--texto);
 }
 
 .btn[aria-pressed="true"] {
-  background-color: var(--branco);
-  border-color: var(--branco);
-  color: var(--grena-700);
+  background-color: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
 }
 
-/* Os botões de elenco são a escolha principal; os de posição, o refinamento. */
+#clubes .btn,
 #elencos .btn {
   font-family: var(--fonte-titulo);
   font-weight: 600;
-  font-size: 1.25rem;
   line-height: 1.2;
-  padding: 8px 22px;
+}
+
+#clubes .btn {
+  font-size: 1.4rem;
+  padding: 8px 20px 8px 14px;
+}
+
+#clubes .btn:first-child {
+  padding-left: 20px;
+}
+
+#clubes .btn img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+#elencos .btn {
+  font-size: 1.15rem;
+  padding: 6px 20px;
 }
 
 #posicoes .btn {
@@ -60,19 +88,13 @@ main {
   border-width: 1px;
 }
 
-#posicoes .btn[aria-pressed="true"] {
-  background-color: var(--verde-600);
-  border-color: var(--verde-600);
-  color: var(--branco);
-}
-
 #pesquisa {
   flex: 1 1 240px;
   max-width: 340px;
   padding: 10px 14px;
   border: 2px solid var(--linha);
   border-radius: 4px;
-  background-color: var(--grena-900);
+  background-color: var(--superficie);
   color: var(--texto);
 }
 
@@ -82,7 +104,7 @@ main {
 
 #pesquisa:focus-visible {
   outline-offset: 0;
-  border-color: var(--verde-400);
+  border-color: var(--destaque);
 }
 
 #contagem {
@@ -105,13 +127,13 @@ main {
   overflow: hidden;
   border: 1px solid var(--linha);
   border-radius: 6px;
-  background-color: var(--grena-900);
+  background-color: var(--superficie);
   text-decoration: none;
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
 .card_atleta:hover {
-  border-color: var(--verde-400);
+  border-color: var(--destaque);
   transform: translateY(-3px);
 }
 
@@ -120,7 +142,7 @@ main {
   flex-direction: column;
   flex: 1;
   padding: 14px 16px 16px;
-  border-top: 3px solid var(--verde-600);
+  border-top: 3px solid var(--acento);
 }
 
 .nome {
@@ -130,16 +152,20 @@ main {
   line-height: 1.1;
 }
 
-.posicao {
-  margin-top: 2px;
+.posicao,
+.clube {
   color: var(--texto-suave);
   font-size: 0.95rem;
+}
+
+.posicao {
+  margin-top: 2px;
 }
 
 .saibaMais {
   margin-top: auto;
   padding-top: 12px;
-  color: var(--verde-400);
+  color: var(--destaque);
   font-weight: 600;
   font-size: 0.95rem;
 }
@@ -165,13 +191,35 @@ main {
     height: 36px;
   }
 
+  #clubes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #clubes .btn {
+    font-size: 1.15rem;
+    justify-content: center;
+    padding: 8px 10px;
+  }
+
+  #clubes .btn:first-child {
+    grid-column: 1 / -1;
+    padding-left: 10px;
+  }
+
+  #clubes .btn img {
+    width: 24px;
+    height: 24px;
+  }
+
   #elencos {
     width: 100%;
   }
 
   #elencos .btn {
     flex: 1;
-    padding: 8px 10px;
+    justify-content: center;
+    padding: 6px 10px;
   }
 
   #pesquisa {
@@ -189,5 +237,10 @@ main {
 
   .foto-numero {
     font-size: 3.2rem;
+  }
+
+  .foto-clube {
+    width: 26px;
+    height: 26px;
   }
 }

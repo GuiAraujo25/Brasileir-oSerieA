@@ -1,7 +1,5 @@
 // Funções usadas pela lista de atletas e pela página de detalhes.
-// Carregado depois de dados-jogadores.js e antes do script de cada página.
-
-const ESCUDO_FLUMINENSE = "https://assets-fluminense.s3.amazonaws.com/assets/fluminense-d99518426e66fb3576697742f31b8b1d2b8b53d34f409072c52711764f1bdf32.svg";
+// Carregado depois de dados-clubes.js e dados-jogadores.js.
 
 const estaLogado = () => sessionStorage.getItem('logado') === 'sim';
 
@@ -14,12 +12,37 @@ const sair = () => {
 const semAcento = (texto) =>
     texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-// Monta o bloco da foto: listras + número da camisa + foto do site oficial.
-// Se a foto falhar entra o escudo; se o escudo falhar ficam só as listras
-// com o número, para o card nunca aparecer quebrado.
-const criaFoto = (atleta) => {
+// Troca as cores da página para as do clube (ou o tema neutro "serie-a")
+// e o escudo do cabeçalho.
+const aplicaTema = (clubeId) => {
+    const clube = buscaClube(clubeId);
+    document.body.dataset.tema = clube ? clube.id : 'serie-a';
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = clube ? clube.cor_navegador : '#143022';
+
+    const logo = document.getElementById('logo');
+    if (logo) {
+        logo.hidden = !clube;
+        logo.onerror = () => { logo.hidden = true; };
+        if (clube) {
+            logo.src = clube.escudo;
+            logo.alt = `Escudo do ${clube.nome}`;
+        } else {
+            logo.removeAttribute('src');
+            logo.alt = '';
+        }
+    }
+};
+
+// Monta o bloco da foto: listras do clube + número da camisa + foto do site
+// oficial. Se a foto falhar entra o escudo; se o escudo falhar ficam só as
+// listras com o número, para o card nunca aparecer quebrado.
+const criaFoto = (atleta, { mostrarClube = false } = {}) => {
+    const clube = buscaClube(atleta.clube);
     const foto = document.createElement('div');
     foto.className = 'foto';
+    foto.dataset.tema = atleta.clube;
 
     if (atleta.numero !== null && atleta.numero !== undefined) {
         const numero = document.createElement('span');
@@ -32,20 +55,37 @@ const criaFoto = (atleta) => {
     const imagem = document.createElement('img');
     imagem.alt = `Foto de ${atleta.nome}`;
     imagem.loading = 'lazy';
+    const usaEscudo = () => {
+        imagem.classList.add('foto-escudo');
+        imagem.alt = `Escudo do ${clube.nome}`;
+        imagem.src = clube.escudo;
+    };
     imagem.onerror = () => {
         if (!imagem.classList.contains('foto-escudo')) {
-            imagem.classList.add('foto-escudo');
-            imagem.alt = 'Escudo do Fluminense';
-            imagem.src = ESCUDO_FLUMINENSE;
+            usaEscudo();
         } else {
             imagem.remove();
             foto.classList.add('sem-foto');
         }
     };
-    imagem.src = atleta.imagem || ESCUDO_FLUMINENSE;
-    if (!atleta.imagem) imagem.classList.add('foto-escudo');
-
+    if (atleta.imagem) {
+        imagem.src = atleta.imagem;
+    } else {
+        usaEscudo();
+    }
     foto.appendChild(imagem);
+
+    // Na lista com todos os clubes, um escudo pequeno no canto identifica o
+    // clube. Não aparece quando a foto já virou o escudo.
+    if (mostrarClube && atleta.imagem) {
+        const selo = document.createElement('img');
+        selo.className = 'foto-clube';
+        selo.src = clube.escudo;
+        selo.alt = clube.nome;
+        selo.onerror = () => selo.remove();
+        foto.appendChild(selo);
+    }
+
     return foto;
 };
 
@@ -72,16 +112,16 @@ const mostraAviso = (titulo, texto, rotuloBotao, destino) => {
     principal.appendChild(aviso);
 };
 
-// Devolve true se a pessoa está logada. Se não estiver, troca a página
-// pelo aviso de login e esconde o botão "Sair".
+// Devolve true se a pessoa passou pela entrada nesta aba. Se não passou,
+// troca a página pelo aviso e esconde o botão "Sair".
 const exigeLogin = () => {
     if (estaLogado()) return true;
     const botaoSair = document.getElementById('sair');
     if (botaoSair) botaoSair.hidden = true;
     mostraAviso(
-        'Indisponível, faça login',
-        'Esta página só abre depois de entrar com a senha.',
-        'Ir para o login',
+        'Entre pela página inicial',
+        'Esta página só abre depois de clicar em "Entrar" na página inicial.',
+        'Ir para a entrada',
         'index.html'
     );
     return false;

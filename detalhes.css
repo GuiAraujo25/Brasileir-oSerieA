@@ -12,7 +12,7 @@ main {
   overflow: hidden;
   border: 1px solid var(--linha);
   border-radius: 6px;
-  background-color: var(--grena-900);
+  background-color: var(--superficie);
 }
 
 #card .foto {
@@ -30,13 +30,13 @@ main {
 
 .card_texto {
   padding: clamp(24px, 4vw, 44px);
-  border-left: 4px solid var(--verde-600);
+  border-left: 4px solid var(--acento);
 }
 
 .voltar {
   display: inline-block;
   margin-bottom: 28px;
-  color: var(--verde-400);
+  color: var(--destaque);
   font-weight: 600;
   text-underline-offset: 3px;
 }
@@ -84,10 +84,22 @@ h1 {
 
   .card_texto {
     border-left: none;
-    border-top: 4px solid var(--verde-600);
+    border-top: 4px solid var(--acento);
   }
 
   .voltar {
     margin-bottom: 20px;
   }
+}
+
+.fonte {
+  margin-top: 20px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.fonte a {
+  color: var(--destaque);
+  font-weight: 600;
+  text-underline-offset: 3px;
 }

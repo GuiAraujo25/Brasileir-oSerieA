@@ -1,31 +1,10 @@
-/* Base compartilhada pelas três páginas: cores do Fluminense, tipografia e
-   os componentes que se repetem (cabeçalho, faixa tricolor, foto do atleta). */
+/* Base compartilhada pelas três páginas: tipografia e os componentes que se
+   repetem (cabeçalho, faixa, foto do atleta). As cores vêm de temas.css e
+   mudam conforme o clube escolhido (atributo data-tema no <body>). */
 
 :root {
-  --grena-950: #1c050b;
-  --grena-900: #2b0913;
-  --grena-800: #47101f;
-  --grena-700: #6e182c;
-  --grena-500: #a12a47;
-  --verde-700: #0b5a3e;
-  --verde-600: #0f7550;
-  --verde-400: #46bd8c;
-  --branco: #f8f4ee;
-  --texto: #f8f4ee;
-  --texto-suave: #d8bfc5;
-  --linha: rgba(248, 244, 238, 0.14);
-
   --fonte-texto: "Saira", "Segoe UI", Arial, sans-serif;
   --fonte-titulo: "Saira Condensed", "Arial Narrow", "Segoe UI", Arial, sans-serif;
-
-  /* Listras da camisa: grená e verde separados por um filete branco. */
-  --listras: repeating-linear-gradient(
-    90deg,
-    var(--grena-700) 0 38px,
-    rgba(248, 244, 238, 0.85) 38px 41px,
-    var(--verde-700) 41px 79px,
-    rgba(248, 244, 238, 0.85) 79px 82px
-  );
 }
 
 * {
@@ -35,12 +14,12 @@
 }
 
 html {
-  background-color: var(--grena-950);
+  background-color: #0a1610;
 }
 
 body {
   min-height: 100vh;
-  background-color: var(--grena-950);
+  background-color: var(--fundo);
   color: var(--texto);
   font-family: var(--fonte-texto);
   font-size: 1rem;
@@ -57,7 +36,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--verde-400);
+  outline: 3px solid var(--destaque);
   outline-offset: 3px;
 }
 
@@ -69,29 +48,24 @@ a {
   justify-content: space-between;
   gap: 16px;
   padding: 12px clamp(16px, 4vw, 40px);
-  background-color: var(--grena-700);
+  background-color: var(--topo);
 }
 
-.faixa-tricolor {
+.faixa {
   height: 9px;
-  background: linear-gradient(
-    180deg,
-    var(--verde-600) 0 3px,
-    var(--branco) 3px 6px,
-    var(--grena-500) 6px 9px
-  );
+  background: var(--faixa);
 }
 
 .marca {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
   text-decoration: none;
   font-family: var(--fonte-titulo);
   font-weight: 700;
   font-size: 1.6rem;
   line-height: 1;
-  letter-spacing: 0.01em;
 }
 
 .marca img {
@@ -100,31 +74,36 @@ a {
   object-fit: contain;
 }
 
+.marca img[hidden] {
+  display: none;
+}
+
 .botao-sair {
+  flex-shrink: 0;
   padding: 8px 18px;
-  border: 2px solid var(--branco);
+  border: 2px solid var(--texto);
   border-radius: 4px;
   background: transparent;
-  color: var(--branco);
+  color: var(--texto);
   font-weight: 600;
   cursor: pointer;
 }
 
 .botao-sair:hover {
-  background-color: var(--branco);
-  color: var(--grena-700);
+  background-color: var(--texto);
+  color: var(--topo);
 }
 
 /* ---------- Foto do atleta ----------
-   A foto fica sobre as listras da camisa, com o número atrás.
-   Se a foto não carregar, entra o escudo; se o escudo também falhar,
-   sobram as listras com o número, que continuam legíveis. */
+   A foto fica sobre as listras da camisa do clube dela (data-tema no próprio
+   bloco), com o número atrás. Se a foto não carregar, entra o escudo; se o
+   escudo também falhar, sobram as listras com o número. */
 
 .foto {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background-color: var(--grena-800);
+  background-color: var(--base-foto);
 }
 
 .foto::before {
@@ -132,14 +111,14 @@ a {
   position: absolute;
   inset: 0;
   background: var(--listras);
-  opacity: 0.42;
+  opacity: 0.4;
 }
 
 .foto::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(28, 5, 11, 0) 45%, rgba(28, 5, 11, 0.85) 100%);
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.7) 100%);
 }
 
 .foto-numero {
@@ -151,8 +130,8 @@ a {
   font-weight: 700;
   font-size: 4.5rem;
   line-height: 1;
-  color: var(--branco);
-  opacity: 0.3;
+  color: #ffffff;
+  opacity: 0.32;
 }
 
 .foto img {
@@ -171,7 +150,7 @@ a {
 }
 
 .foto.sem-foto::before {
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .foto.sem-foto .foto-numero {
@@ -180,10 +159,22 @@ a {
   transform: translate(50%, -50%);
   font-size: 6.5rem;
   opacity: 1;
-  text-shadow: 0 2px 0 var(--grena-950);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-/* ---------- Aviso (sem login, atleta não encontrado) ---------- */
+/* Escudo pequeno no canto da foto, para saber o clube na lista mista. */
+.foto-clube {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* ---------- Aviso (sem entrar, atleta não encontrado) ---------- */
 
 .aviso {
   max-width: 34rem;
@@ -209,15 +200,15 @@ a {
   padding: 10px 22px;
   border: none;
   border-radius: 4px;
-  background-color: var(--verde-600);
-  color: var(--branco);
+  background-color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
 .botao-principal:hover {
-  background-color: var(--verde-700);
+  filter: brightness(0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,102 @@
+/* Temas de cor. Cada clube redefine as mesmas variáveis; o tema "serie-a"
+   é o neutro, usado na entrada e quando a lista mostra todos os clubes.
+   Para um clube novo, copie um bloco e troque o id e as cores.
+
+   --fundo        fundo da página
+   --superficie   cards e painéis
+   --topo         cabeçalho
+   --acento       botão selecionado, foco, botão principal
+   --acento-texto texto em cima de --acento
+   --destaque     links e detalhes ("Saiba mais", "Voltar")
+   --base-foto    cor atrás das listras na foto
+   --listras      desenho da camisa, atrás da foto do atleta
+   --faixa        faixa fina embaixo do cabeçalho                        */
+
+:root,
+[data-tema="serie-a"] {
+  --fundo: #0a1610;
+  --superficie: #102219;
+  --topo: #143022;
+  --acento: #ece6d3;
+  --acento-texto: #0a1610;
+  --destaque: #dcc27a;
+  --texto: #f3efe2;
+  --texto-suave: #b4c2b8;
+  --linha: rgba(236, 230, 211, 0.16);
+  --base-foto: #143022;
+  /* Gramado cortado em faixas. */
+  --listras: repeating-linear-gradient(90deg, #1a3d2c 0 44px, #22503a 44px 88px);
+  --faixa: linear-gradient(180deg, #22503a 0 3px, #ece6d3 3px 6px, #22503a 6px 9px);
+}
+
+[data-tema="fluminense"] {
+  --fundo: #1c050b;
+  --superficie: #2b0913;
+  --topo: #6e182c;
+  --acento: #0f7550;
+  --acento-texto: #f8f4ee;
+  --destaque: #46bd8c;
+  --texto: #f8f4ee;
+  --texto-suave: #d8bfc5;
+  --linha: rgba(248, 244, 238, 0.14);
+  --base-foto: #47101f;
+  /* Grená e verde separados por um filete branco. */
+  --listras: repeating-linear-gradient(90deg,
+      #6e182c 0 38px, rgba(248, 244, 238, 0.85) 38px 41px,
+      #0b5a3e 41px 79px, rgba(248, 244, 238, 0.85) 79px 82px);
+  --faixa: linear-gradient(180deg, #0f7550 0 3px, #f8f4ee 3px 6px, #a12a47 6px 9px);
+}
+
+[data-tema="flamengo"] {
+  --fundo: #110506;
+  --superficie: #1d0a0c;
+  --topo: #b5121b;
+  --acento: #e3202b;
+  --acento-texto: #ffffff;
+  --destaque: #ff6b72;
+  --texto: #fbf3f3;
+  --texto-suave: #d9b9bb;
+  --linha: rgba(251, 243, 243, 0.14);
+  --base-foto: #2a0b0e;
+  /* Listras horizontais vermelhas e pretas. */
+  --listras: repeating-linear-gradient(180deg, #c8102e 0 30px, #0b0b0b 30px 60px);
+  --faixa: linear-gradient(180deg, #0b0b0b 0 3px, #e3202b 3px 6px, #0b0b0b 6px 9px);
+}
+
+[data-tema="botafogo"] {
+  --fundo: #0b0b0b;
+  --superficie: #161616;
+  --topo: #000000;
+  --acento: #f4f4f4;
+  --acento-texto: #0b0b0b;
+  --destaque: #d6b45c;
+  --texto: #f4f4f4;
+  --texto-suave: #b8b8b8;
+  --linha: rgba(244, 244, 244, 0.16);
+  --base-foto: #1d1d1d;
+  /* Listras verticais pretas e brancas. */
+  --listras: repeating-linear-gradient(90deg, #0b0b0b 0 30px, #efefef 30px 60px);
+  --faixa: linear-gradient(180deg, #f4f4f4 0 3px, #0b0b0b 3px 6px, #f4f4f4 6px 9px);
+}
+
+[data-tema="vasco"] {
+  --fundo: #0a0a0a;
+  --superficie: #161616;
+  --topo: #000000;
+  --acento: #f4f4f4;
+  --acento-texto: #0a0a0a;
+  --destaque: #ff5a61;
+  --texto: #f4f4f4;
+  --texto-suave: #b8b8b8;
+  --linha: rgba(244, 244, 244, 0.16);
+  --base-foto: #1a1a1a;
+  /* Camisa preta com a faixa diagonal branca. */
+  --listras: linear-gradient(135deg, #0b0b0b 0 38%, #efefef 38% 54%, #0b0b0b 54% 100%);
+  --faixa: linear-gradient(180deg, #0a0a0a 0 3px, #f4f4f4 3px 6px, #e0262f 6px 9px);
+}
+
+/* Listras claras (preto e branco) chamam muita atenção atrás da foto. */
+.foto[data-tema="botafogo"]::before,
+.foto[data-tema="vasco"]::before {
+  opacity: 0.26;
+}

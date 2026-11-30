@@ -1,50 +1,52 @@
-# Sobre os dados do elenco (dados-jogadores.js)
+# Elencos da Série A: como os dados funcionam
 
-O site antigo buscava os jogadores numa API externa (mange.li) que saiu do
-ar. Agora os dados ficam no arquivo `dados-jogadores.js`, carregado antes de
-`comum.js`, `jogadores.js` e `detalhes.js`. Não precisa de servidor.
+O site é só HTML, CSS e JavaScript. Não tem servidor nem banco de dados. Para
+abrir, dê dois cliques em `index.html` e clique em **Entrar** (não tem senha).
 
-Senha de login: `tricolor`.
+## Arquivos
 
-## Situação em 15/11/2026
+| Arquivo | O que tem |
+| --- | --- |
+| `dados-clubes.js` | Um objeto por clube: nome, escudo, cor e a que se referem os jogos e gols. |
+| `dados-jogadores.js` | Todos os atletas (gerado, não edite à mão). |
+| `temas.css` | As cores e listras de cada clube. |
+| `dados-fonte/*.jsonl` | Os dados copiados dos sites oficiais, um arquivo por clube e elenco. |
+| `dados-fonte/gerar_dados.py` | Monta o `dados-jogadores.js` a partir dos `.jsonl`. |
 
-**Masculino (31 jogadores): completo.** Tudo copiado hoje das páginas
-individuais do site oficial (www.fluminense.com.br): número, posição,
-nascimento, naturalidade, clube anterior, jogos, gols e foto. O site não
-informa gols dos goleiros nem os jogos de Marcelo Pitaluga, e não informa o
-clube anterior de Júlio Fidelis, Matheus Reis e John Kennedy.
+Depois de mexer em algum `.jsonl`, rode, dentro da pasta do site:
 
-**Feminino (26 jogadoras): elenco e números conferidos hoje, fichas
-incompletas.** A lista do elenco e os números de camisa vêm da página
-oficial do time feminino. As páginas individuais das jogadoras estavam fora
-do ar hoje, então:
+```
+python3 dados-fonte/gerar_dados.py dados-fonte dados-jogadores.js
+```
 
-- 11 jogadoras têm posição, nascimento, naturalidade, clube anterior e foto
-  copiados do site oficial em 30/06/2026: Driely, Sochor, Dani Venturini,
-  Beatriz Colares, Kaline, Kemelli, Sophia, Bruna Pelé, Anny, Louvain e
-  Camilla.
-- Xerife e Cacau têm a ficha do site oficial, mas sem foto.
-- As outras 13 têm só nome, número e posição, sem foto. A posição delas veio
-  de fontes secundárias (FBref, Sofascore e notícias) e pode estar genérica
-  ("Defensora", "Meio-campista"): Thainá, Raquel, Nath Rodrigues, Tatá,
-  Chú Santos, Lelê, Keké, Sorriso, Cotrim, Karina, Letícia Bussatto,
-  Claudinha e Gislaine.
-- Jogos e gols do feminino ficaram em branco, porque não deu para conferir
-  os números atuais.
+## Situação em 30/11/2026
 
-Onde o dado falta, o campo fica `null` e a página de detalhes não mostra
-aquela linha. Onde a foto falta ou não carrega, aparece o escudo e, se ele
-também falhar, as listras com o número da camisa.
+Tudo veio do site oficial de cada clube. Quando o clube não publica um dado, o
+campo fica `null` e a página de detalhes não mostra aquela linha. Quando a foto
+não carrega, aparece o escudo e, se ele também falhar, as listras do clube com
+o número da camisa.
 
-## Como completar ou atualizar um atleta
+| Clube | Masculino | Feminino | O que o site do clube publica |
+| --- | --- | --- | --- |
+| Botafogo | 32 | 24 | Nome completo, posição, nascimento, naturalidade, clube anterior, jogos e gols pelo Botafogo, foto. **Não publica o número da camisa.** A posição do masculino é genérica ("Defensor"). |
+| Flamengo | 27 | 27 | Posição, cidade natal, idade, foto. No masculino também número, jogos e gols **da temporada 2026**. No feminino não tem número, jogos nem gols. Não publica nome completo, data de nascimento nem clube anterior. |
+| Fluminense | 31 | 26 | Masculino completo (jogos e gols pelo Fluminense atualizados em 30/11). O feminino continua como em 15/11: as páginas das jogadoras no site do clube seguem com erro, então 13 jogadoras só têm nome, número e posição. |
+| Vasco | 34 | 33 | Só nome, número, posição e foto. Ludmila e Thifany, do feminino, estão sem número no site. |
 
-1. Abra `https://www.fluminense.com.br/jogador/<nome>` (por exemplo
-   `/jogador/gislaine` ou `/jogador/ph-ganso`).
-2. Copie posição, naturalidade, nascimento, último clube, jogos e gols.
-3. Para a foto, clique com o botão direito na imagem do atleta e copie o
-   endereço da imagem.
-4. Edite a linha do atleta em `dados-jogadores.js`.
+Os escudos vêm de um mesmo banco de imagens (cdn.fanbase.com.br, usado pelo
+site do Vasco para mostrar os adversários), para ficarem todos do mesmo
+tamanho.
 
-O campo `setor` decide em qual botão de posição o atleta aparece:
-`goleiros`, `defensores`, `meio-campo` ou `atacantes`. O `id` é o que vai no
-link `detalhes.html?id=`; cada atleta precisa de um `id` diferente.
+## Como incluir outro clube da Série A
+
+1. Crie `dados-fonte/<clube>-masculino.jsonl` e `dados-fonte/<clube>-feminino.jsonl`,
+   uma linha por atleta, com os mesmos campos dos outros arquivos.
+2. Em `dados-fonte/gerar_dados.py`, acrescente o id do clube em `CLUBES` e o
+   começo do endereço das fotos em `IMAGENS`.
+3. Em `dados-clubes.js`, acrescente o clube (nome, escudo, cor, rótulo dos jogos).
+4. Em `temas.css`, copie o bloco de um clube e troque o id e as cores.
+5. Rode o `gerar_dados.py`.
+
+O campo `setor` (usado pelos botões de posição) é calculado sozinho a partir da
+posição. O `id` de cada atleta também, no formato `clube-m-nome` ou
+`clube-f-nome`, e vai no link `detalhes.html?id=`.
